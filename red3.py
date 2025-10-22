@@ -130,7 +130,7 @@ print(" Modelo de inferencia creado exitosamente")
 
 # 6. Consultas de inferencia ( 5 preguntas de inferencia )
 
-print("\n===== PREGUNTAS DE INFERENCIAS - RED BAYESIANA: ELECCIÓN SALUDABLE 🥦 =====")
+print("\n===== PREGUNTAS DE INFERENCIAS - RED BAYESIANA: ELECCIÓN SALUDABLE  =====")
 
 # 1. P(EleccionSaludable)
 print("\n1. P(EleccionSaludable):")

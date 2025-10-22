@@ -17,8 +17,7 @@ print("• Salud mental, Promedio académico → Satisfacción general")
 modelo = DiscreteBayesianNetwork([
     ('CargaAcademica', 'SaludMental'),
     ('HorasSueño', 'SaludMental'),
-    ('RelacionesSociales', 'SaludMental'),
-    ('ApoyoDocente', 'SaludMental'),
+    ('RelacionesSociales', 'PromedioAcademico'),
     ('ApoyoDocente', 'PromedioAcademico'),
     ('SaludMental', 'SatisfacciónGeneral'),
     ('PromedioAcademico', 'SatisfacciónGeneral')
@@ -52,48 +51,6 @@ tabla_apoyo = TabularCPD('ApoyoDocente', 2, [[0.70], [0.30]])  # 0=Adecuado, 1=L
 print(f" Apoyo docente: P(Adecuado)={0.70:.2f}, P(Limitado)={0.30:.2f}")
 
 
-print("\n Tabla Salud Mental:")
-print("   Condiciones: (CargaAcademica, HorasSueño, RelacionesSociales, ApoyoDocente)")
-print("   Estados posibles: Buena / Mala")
-
-tabla_salud = TabularCPD(
-    variable='SaludMental',
-    variable_card=2,
-    values=[
-        # P(Salud=Buena) / P(Salud=Mala)
-        [0.1, 0.25, 0.25, 0.5, 0.25, 0.5, 0.5, 0.75,
-         0.25, 0.5, 0.5, 0.75, 0.5, 0.75, 0.75, 0.93],
-        [0.9, 0.75, 0.75, 0.5, 0.75, 0.5, 0.5, 0.25,
-         0.75, 0.5, 0.5, 0.25, 0.5, 0.25, 0.25, 0.07]
-        
-    ],
-    evidence=['CargaAcademica', 'HorasSueño', 'RelacionesSociales', 'ApoyoDocente'],
-    evidence_card=[2, 2, 2, 2]
-)
-
-print("\n Tabla Salud Mental:")
-print("   Condiciones: (CargaAcademica, HorasSueño, RelacionesSociales, ApoyoDocente)")
-print("   P(Buena | Alta, Insuficientes, Negativas, Limitado) = 0.10   P(Mala) = 0.90")
-print("   P(Buena | Alta, Insuficientes, Negativas, Adecuado) = 0.25   P(Mala) = 0.75")
-print("   P(Buena | Alta, Insuficientes, Positivas, Limitado) = 0.25   P(Mala) = 0.75")
-print("   P(Buena | Alta, Insuficientes, Positivas, Adecuado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Alta, Suficientes, Negativas, Limitado) = 0.25   P(Mala) = 0.75")
-print("   P(Buena | Alta, Suficientes, Negativas, Adecuado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Alta, Suficientes, Positivas, Limitado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Alta, Suficientes, Positivas, Adecuado) = 0.75   P(Mala) = 0.25")
-print("   P(Buena | Baja, Insuficientes, Negativas, Limitado) = 0.25   P(Mala) = 0.75")
-print("   P(Buena | Baja, Insuficientes, Negativas, Adecuado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Baja, Insuficientes, Positivas, Limitado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Baja, Insuficientes, Positivas, Adecuado) = 0.75   P(Mala) = 0.25")
-print("   P(Buena | Baja, Suficientes, Negativas, Limitado) = 0.50   P(Mala) = 0.50")
-print("   P(Buena | Baja, Suficientes, Negativas, Adecuado) = 0.75   P(Mala) = 0.25")
-print("   P(Buena | Baja, Suficientes, Positivas, Limitado) = 0.75   P(Mala) = 0.25")
-print("   P(Buena | Baja, Suficientes, Positivas, Adecuado) = 0.93   P(Mala) = 0.07")
-
-
-
-
-
 print("\n Tabla Promedio Academico:")
 print("   Condiciones: (ApoyoDocente)")
 print("   Estados posibles: Alto / Bajo")
@@ -102,16 +59,41 @@ tabla_promedio = TabularCPD(
     variable='PromedioAcademico',
     variable_card=2,
     values=[
-        [0.85, 0.5],  # P(Alto)
-        [0.15, 0.5]   # P(Bajo)
+        [0.9, 0.7, 0.6, 0.35],  # P(Alto)
+        [0.1, 0.3, 0.4, 0.65]   # P(Bajo)
     ],
-    evidence=['ApoyoDocente'],
-    evidence_card=[2]
+    evidence=['ApoyoDocente', 'RelacionesSociales'],
+    evidence_card=[2, 2]
 )
 
-print("\n   P(Promedio=Alto | ApoyoDocente):")
-print("   P(Alto | Adecuado) = 0.85   P(Bajo) = 0.15")
-print("   P(Alto | Limitado) = 0.50   P(Bajo) = 0.50")
+print("\n   P(PromedioAcadémico=Alto | ApoyoDocente, RelacionesSociales):")
+print("   P(Alto | Adecuado, Positivas) = 0.90   P(Bajo) = 0.10")
+print("   P(Alto | Adecuado, Negativas) = 0.70   P(Bajo) = 0.30")
+print("   P(Alto | Limitado, Positivas) = 0.60   P(Bajo) = 0.40")
+print("   P(Alto | Limitado, Negativas) = 0.35   P(Bajo) = 0.65")
+
+
+
+
+print("\n Tabla Salud Mental:")
+print("   Condiciones: (CargaAcademica, HorasSueño)")
+print("   Estados posibles: Buena / Mala")
+tabla_salud = TabularCPD(
+    variable='SaludMental',
+    variable_card=2,
+    values=[
+        [0.9, 0.65, 0.6, 0.25],  # P(Buena)
+        [0.1, 0.35, 0.4, 0.75]   # P(Mala)
+    ],
+    evidence=['CargaAcademica', 'HorasSueño'],
+    evidence_card=[2, 2]
+)
+
+print("\n   P(SaludMental=Buena | CargaAcademica, HorasSueño):")
+print("   P(Buena | Baja, Suficientes) = 0.85   P(Mala) = 0.15")
+print("   P(Buena | Baja, Insuficientes) = 0.6   P(Mala) = 0.4")
+print("   P(Buena | Alta, Suficientes) = 0.55   P(Mala) = 0.45")
+print("   P(Buena | Alta, Insuficientes) = 0.2   P(Mala) = 0.8")
 
 
 
@@ -194,11 +176,11 @@ prob_satisf_salud = resultado_satisf_salud.values[0] * 100
 print(f"Probabilidad de satisfacción alta dado buena salud mental: {prob_satisf_salud:.2f}%")
 
 # 5. P(SatisfacciónGeneral = Alta | CargaAcadémica=Baja, HorasSueño=Suficientes, ApoyoDocente=Adecuado)
-print("\n6. P(SatisfacciónGeneral = Alta | CargaAcadémica=Baja, HorasSueño=Suficientes, ApoyoDocente=Adecuado):")
+print("\n6. P(SatisfacciónGeneral = Alta | CargaAcadémica=Baja, HorasSueño=Suficientes, ApoyoDocente=Adecuado, PromedioAcademico=Alto):")
 
 resultado_pregunta = inferencia.query(
     variables=['SatisfacciónGeneral'],
-    evidence={'CargaAcademica': 0, 'HorasSueño': 1, 'ApoyoDocente': 1 }  # 0=Baja, 1=Suficientes, 1=Adecuado
+    evidence={'CargaAcademica': 0, 'HorasSueño': 1, 'ApoyoDocente': 1,'PromedioAcademico':0 }  # 0=Baja, 1=Suficientes, 1=Adecuado, 0=Alto
 )
 
 print("Distribución completa (Alta / Baja):", resultado_pregunta.values)

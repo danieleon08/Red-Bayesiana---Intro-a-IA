@@ -145,7 +145,7 @@ print(" Modelo de inferencia creado exitosamente")
 
 # 6. Consultas de inferencia ( 5 preguntas de inferencia )
 
-print("\n===== PREGUNTAS DE INFERENCIAS - RED BAYESIANA: ÉXITO VIDEOJUEGO INDIE 🎮 =====")
+print("\n===== PREGUNTAS DE INFERENCIAS - RED BAYESIANA: ÉXITO VIDEOJUEGO INDIE  =====")
 
 
 # 1. P(Éxito = Si)
